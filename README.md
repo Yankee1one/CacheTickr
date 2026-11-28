@@ -6,7 +6,7 @@ Sistem geneli temizlik yönetici izni ister. Açık uygulamalar çalışmaya dev
 
 ## Windows kurulumu
 
-[CacheTickr kurulum dosyasını indir](https://github.com/Yankee1one/CacheTickr/releases/latest/download/CacheTickr-Setup.msi). İndirdiğin dosyaya çift tıkla. Kurulum tamamlandığında Başlat menüsünden **CacheTickr**'ı aç. Uygulama sistem geneli bellek temizliği için yönetici izni ister.
+[CacheTickr kurulum dosyasını indir](https://github.com/Yankee1one/CacheTickr/releases/latest/download/CacheTickr-Setup.msi). İndirdiğin dosyaya çift tıkla. Son ekranda **Launch CacheTickr** kutusunu işaretleyip **Finish**'e basarsan uygulama açılır. Uygulamayı daha sonra Başlat menüsünden de açabilirsin. Uygulama sistem geneli bellek temizliği için yönetici izni ister.
 
 ## Kaynak koddan derleme
 

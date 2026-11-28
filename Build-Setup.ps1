@@ -22,9 +22,9 @@ try {
     }
 
     Add-Table Property 'Property|Value' 's72|l0' 'Property' @(
-        'ProductName|CacheTickr', 'ProductVersion|1.0.0', 'Manufacturer|Yankee1one',
-        'ProductLanguage|1033', 'ProductCode|{E0BF33AD-BA31-443E-A8C8-3EBAD87D3394}',
-        'UpgradeCode|{C250BB6C-C04D-4FB1-9B5E-BE0963333F97}', 'MSIINSTALLPERUSER|1', 'ALLUSERS|2'
+        'ProductName|CacheTickr', 'ProductVersion|1.0.1', 'Manufacturer|Yankee1one',
+        'ProductLanguage|1033', 'ProductCode|{79A90CD0-C876-4A91-83D6-A7959DAE4BB2}',
+        'UpgradeCode|{C250BB6C-C04D-4FB1-9B5E-BE0963333F97}', 'MSIINSTALLPERUSER|1', 'ALLUSERS|2', 'SecureCustomProperties|CACHE_TICKR_OLDER'
     )
     Add-Table Directory 'Directory|Directory_Parent|DefaultDir' 's72|S72|l255' 'Directory' @(
         'TARGETDIR||SourceDir', 'LocalAppDataFolder|TARGETDIR|.', 'INSTALLDIR|LocalAppDataFolder|CacheTickr',
@@ -49,9 +49,32 @@ try {
     Add-Table Shortcut 'Shortcut|Directory_|Name|Component_|Target|Arguments|Description|Hotkey|Icon_|IconIndex|ShowCmd|WkDir' 's72|s72|l128|s72|s72|S255|L255|I2|S72|I2|I2|S72' 'Shortcut' @(
         'CacheTickr|ProgramMenuFolder|CacheTickr|Menu|[#CacheTickrExe]||CacheTickr|||||INSTALLDIR'
     )
+    Add-Table Upgrade 'UpgradeCode|VersionMin|VersionMax|Language|Attributes|Remove|ActionProperty' 's38|S20|S20|S255|i4|S255|s72' 'UpgradeCode|VersionMin|VersionMax|Language|Attributes' @(
+        '{C250BB6C-C04D-4FB1-9B5E-BE0963333F97}||1.0.1||0||CACHE_TICKR_OLDER'
+    )
+    Add-Table CustomAction 'Action|Type|Source|Target|ExtendedType' 's72|i2|S72|S255|I4' 'Action' @(
+        'LaunchCacheTickr|210|CacheTickrExe||'
+    )
+    Add-Table Dialog 'Dialog|HCentering|VCentering|Width|Height|Attributes|Title|Control_First|Control_Default|Control_Cancel' 's72|i2|i2|i2|i2|i4|L128|s50|S50|S50' 'Dialog' @(
+        'FinishDialog|50|50|310|117|3|CacheTickr Setup|Launch|Finish|Finish'
+    )
+    Add-Table Control 'Dialog_|Control|Type|X|Y|Width|Height|Attributes|Property|Text|Control_Next|Help' 's72|s50|s20|i2|i2|i2|i2|i4|S50|L0|S50|L50' 'Dialog_|Control' @(
+        'FinishDialog|Status|Text|15|14|280|20|3||CacheTickr was installed successfully.||',
+        'FinishDialog|Launch|CheckBox|15|44|280|17|3|LAUNCH_CACHETICKR|Launch CacheTickr|Finish|',
+        'FinishDialog|Finish|PushButton|230|88|65|18|3||Finish|Launch|'
+    )
+    Add-Table CheckBox 'Property|Value' 's72|l64' 'Property' @('LAUNCH_CACHETICKR|1')
+    Add-Table ControlEvent 'Dialog_|Control_|Event|Argument|Condition|Ordering' 's72|s50|s50|l255|S255|I2' 'Dialog_|Control_|Event|Argument|Condition' @(
+        'FinishDialog|Finish|DoAction|LaunchCacheTickr|LAUNCH_CACHETICKR = 1|1',
+        'FinishDialog|Finish|EndDialog|Return|1|2'
+    )
+    Add-Table InstallUISequence 'Action|Condition|Sequence' 's72|S255|I2' 'Action' @(
+        'FindRelatedProducts||25','CostInitialize||800','FileCost||900','CostFinalize||1000',
+        'ExecuteAction||1300','FinishDialog|NOT Installed|-1'
+    )
     Add-Table InstallExecuteSequence 'Action|Condition|Sequence' 's72|S255|I2' 'Action' @(
-        'CostInitialize||800','FileCost||900','CostFinalize||1000','InstallValidate||1400',
-        'InstallInitialize||1500','ProcessComponents||1600','UnpublishFeatures||1800',
+        'FindRelatedProducts||25','CostInitialize||800','FileCost||900','CostFinalize||1000','InstallValidate||1400',
+        'InstallInitialize||1500','RemoveExistingProducts|CACHE_TICKR_OLDER|1510','ProcessComponents||1600','UnpublishFeatures||1800',
         'RemoveRegistryValues||2600','RemoveShortcuts||3200','RemoveFiles||3500',
         'InstallFiles||4000','CreateShortcuts||4500','WriteRegistryValues||5000',
         'RegisterUser||6000','RegisterProduct||6100','PublishFeatures||6300',
