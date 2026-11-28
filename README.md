@@ -4,7 +4,11 @@ Windows sistem tepsisinde çalışan bir bellek aracıdır. Açılışta ve her 
 
 Sistem geneli temizlik yönetici izni ister. Açık uygulamalar çalışmaya devam eder. Bellek yeniden kullanıldıkça RAM kullanımı artabilir ve önbelleğin yeniden dolması kısa süreli performans düşüşüne yol açabilir.
 
-## Derleme
+## Windows kurulumu
+
+[CacheTickr kurulum dosyasını indir](https://github.com/Yankee1one/CacheTickr/releases/latest/download/CacheTickr-Setup.msi). İndirdiğin dosyaya çift tıkla. Kurulum tamamlandığında Başlat menüsünden **CacheTickr**'ı aç. Uygulama sistem geneli bellek temizliği için yönetici izni ister.
+
+## Kaynak koddan derleme
 
 Windows PowerShell'de bu klasörden çalıştır:
 
